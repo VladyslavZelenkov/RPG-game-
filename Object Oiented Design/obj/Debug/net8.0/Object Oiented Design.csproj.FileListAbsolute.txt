@@ -1,0 +1,14 @@
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\bin\Debug\net8.0\Object Oiented Design.exe
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\bin\Debug\net8.0\Object Oiented Design.deps.json
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\bin\Debug\net8.0\Object Oiented Design.runtimeconfig.json
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\bin\Debug\net8.0\Object Oiented Design.dll
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\bin\Debug\net8.0\Object Oiented Design.pdb
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.AssemblyInfoInputs.cache
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.AssemblyInfo.cs
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.csproj.CoreCompileInputs.cache
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.dll
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\refint\Object Oiented Design.dll
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.pdb
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\Object Oiented Design.genruntimeconfig.cache
+C:\Users\vlady\Programming\Object Oiented Design\Object Oiented Design\obj\Debug\net8.0\ref\Object Oiented Design.dll
