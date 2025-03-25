@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vlady\\Programming\\Object Oiented Design\\Object Oiented Design\\Object Oiented Design.csproj": {}
+    "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Object Oiented Design.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vlady\\Programming\\Object Oiented Design\\Object Oiented Design\\Object Oiented Design.csproj": {
+    "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Object Oiented Design.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vlady\\Programming\\Object Oiented Design\\Object Oiented Design\\Object Oiented Design.csproj",
+        "projectUniqueName": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Object Oiented Design.csproj",
         "projectName": "Object Oiented Design",
-        "projectPath": "C:\\Users\\vlady\\Programming\\Object Oiented Design\\Object Oiented Design\\Object Oiented Design.csproj",
+        "projectPath": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Object Oiented Design.csproj",
         "packagesPath": "C:\\Users\\vlady\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vlady\\Programming\\Object Oiented Design\\Object Oiented Design\\obj\\",
+        "outputPath": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\vlady\\AppData\\Roaming\\NuGet\\NuGet.Config",
