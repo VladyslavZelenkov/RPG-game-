@@ -263,7 +263,7 @@ namespace Object_Oiented_Design
             
             //moveUp.Handle(key, player, map, items, enemies, potions);
             //player.Notify();
-            KeyHandlerChain chain = new KeyHandlerChain();
+            KeyHandlerChain chain = new KeyHandlerChain(dungeon);
             chain.HandleInput(player, map, items, enemies, potions);
         }
 

@@ -22,30 +22,39 @@ namespace Object_Oiented_Design
     {
         private Handler head;
 
-        public KeyHandlerChain()
+        public KeyHandlerChain(Dungeon dungeon)
         {
-            var moveUp = new MoveUp();
-            var moveDown = new MoveDown();
-            var moveLeft = new MoveLeft();
-            var moveRight = new MoveRight();
-            var pickUp = new PickUpItem();
-            var equip = new EquipItem();
-            var unequip = new UnequipItem();
-            var throwItem = new Throw_inventory();
-            var drink = new Drink_potion();
-            var terminator = new TerminatorHandler();
 
-            moveUp.SetNext(moveDown);
-            moveDown.SetNext(moveLeft);
-            moveLeft.SetNext(moveRight);
-            moveRight.SetNext(pickUp);
-            pickUp.SetNext(equip);
-            equip.SetNext(unequip);
-            unequip.SetNext(throwItem);
-            throwItem.SetNext(drink);
-            drink.SetNext(terminator);
+            Handler moveUp = new MoveUp();
+            Handler current = moveUp;
+
+            current = Add(current, new MoveDown());
+            current = Add(current, new MoveLeft());
+            current = Add(current, new MoveRight());
+
+
+            if (dungeon.items.Any() || dungeon.potions.Any())
+                current = Add(current, new PickUpItem());
+
+            if (dungeon.items.Any(i => i.Holdable))
+            {
+                current = Add(current, new EquipItem());
+                current = Add(current, new UnequipItem());
+            }
+
+            if (dungeon.potions.Any())
+                current = Add(current, new Drink_potion());
+
+            current = Add(current, new Throw_inventory());
+
+            Add(current, new TerminatorHandler());
 
             head = moveUp;
+        }
+        private Handler Add(Handler current, Handler next)
+        {
+            current.SetNext(next);
+            return next;
         }
 
         public void HandleInput(Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)

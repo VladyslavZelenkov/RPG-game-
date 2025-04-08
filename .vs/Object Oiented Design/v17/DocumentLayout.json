@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|c:\\users\\vlady\\programming\\object_oriented_design_save\\object oiented design\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|solutionrelative:object oiented design\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|c:\\users\\vlady\\programming\\object_oriented_design_save\\object oiented design\\chain_of_responsibilities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|solutionrelative:object oiented design\\chain_of_responsibilities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -17,10 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|c:\\users\\vlady\\programming\\object_oriented_design_save\\object oiented design\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|solutionrelative:object oiented design\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|c:\\users\\vlady\\programming\\object_oriented_design_save\\object oiented design\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|solutionrelative:object oiented design\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3E262049-4644-4FCF-8109-28006601A10C}|Object Oiented Design\\Object Oiented Design.csproj|c:\\users\\vlady\\programming\\object_oriented_design_save\\object oiented design\\system.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
@@ -54,25 +54,24 @@
               "RelativeToolTip": "Object Oiented Design\\Observers.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-31T19:46:56.416Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-31T19:46:56.416Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Chain_of_responsibilities.cs",
               "DocumentMoniker": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Chain_of_responsibilities.cs",
               "RelativeDocumentMoniker": "Object Oiented Design\\Chain_of_responsibilities.cs",
               "ToolTip": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Chain_of_responsibilities.cs",
               "RelativeToolTip": "Object Oiented Design\\Chain_of_responsibilities.cs",
-              "ViewState": "AgIAAN4AAAAAAAAAAAAowPMAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAACIAAAAAAAAAAAAiwDIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-03-29T20:26:52.511Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Enemy.cs",
               "DocumentMoniker": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Enemy.cs",
               "RelativeDocumentMoniker": "Object Oiented Design\\Enemy.cs",
@@ -80,12 +79,11 @@
               "RelativeToolTip": "Object Oiented Design\\Enemy.cs",
               "ViewState": "AgIAABcAAAAAAAAAAAAYwCwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-23T13:23:53.156Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-23T13:23:53.156Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Items.cs",
               "DocumentMoniker": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Items.cs",
               "RelativeDocumentMoniker": "Object Oiented Design\\Items.cs",
@@ -93,8 +91,7 @@
               "RelativeToolTip": "Object Oiented Design\\Items.cs",
               "ViewState": "AgIAANwAAAAAAAAAAAAmwMsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-13T14:54:07.241Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-13T14:54:07.241Z"
             },
             {
               "$type": "Document",
@@ -106,12 +103,11 @@
               "RelativeToolTip": "Object Oiented Design\\Player.cs",
               "ViewState": "AgIAADIAAAAAAAAAAAAmwEcAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-13T14:50:40.816Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-13T14:50:40.816Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Builder.cs",
               "DocumentMoniker": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Builder.cs",
               "RelativeDocumentMoniker": "Object Oiented Design\\Builder.cs",
@@ -119,8 +115,7 @@
               "RelativeToolTip": "Object Oiented Design\\Builder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAPYAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-13T20:03:03.665Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-13T20:03:03.665Z"
             },
             {
               "$type": "Document",
@@ -132,18 +127,17 @@
               "RelativeToolTip": "Object Oiented Design\\System.cs",
               "ViewState": "AgIAAHoAAAAAAAAAAAAswI8AAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-13T15:01:14.806Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-13T15:01:14.806Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Program.cs",
               "RelativeDocumentMoniker": "Object Oiented Design\\Program.cs",
               "ToolTip": "C:\\Users\\vlady\\Programming\\Object_oriented_design_save\\Object Oiented Design\\Program.cs",
               "RelativeToolTip": "Object Oiented Design\\Program.cs",
-              "ViewState": "AgIAAPEAAAAAAAAAAADwvwIBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAPkAAAAAAAAAAAAqwAQBAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-02-27T14:22:09.767Z",
               "EditorCaption": ""
