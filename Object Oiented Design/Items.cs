@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -87,23 +89,162 @@ namespace Object_Oiented_Design
     }
 
 
-    public class Potion
-    {
-        public int x { get; set; }
-        public int y { get; set; }
-        public string Name { get; set; }
-        public char Symbol { get; set; }
 
-        public Potion(int x, int y, string name, char symbol)
+    public interface IPotionEffect : IObserver
+    {
+        public void ApplyEffect(Player player);
+        void RemoveEffect(Player player);
+        public string NewName(string name);
+        public int Get_duration();
+    }
+
+    public class Potion : Item
+    {
+        public IPotionEffect? effect;
+        public Potion(int x, int y, string name, char symbol, IPotionEffect effect = null, bool holdable = true):base(x, y, effect.NewName(name), symbol, holdable) 
         {
-            this.x = x;
-            this.y = y;
-            this.Name = name;
-            this.Symbol = symbol;
+            this.effect = effect;
         }
+        public void Use(Player player)
+        {
+            if (effect == null)
+            {
+                return;
+            }
+            effect.ApplyEffect(player);
+            player.Add(effect);
+            player.activePotions.Add(this, effect.Get_duration());
+ 
+        }
+
 
     }
 
+
+    public class HealingEffect : IPotionEffect
+    {
+        public int duration = 3;
+        public Player player;
+
+        public HealingEffect(Player player)
+        {
+            this.player = player;
+        }
+
+        public void ApplyEffect(Player player)
+        {
+            player.Health += 10;
+        }
+
+        public void RemoveEffect(Player player)
+        {
+        }
+
+        public string NewName(string name)
+        {
+            return "Healing " + name;
+        }
+        public int Get_duration()
+        {
+            return duration;
+        }
+
+        public void Update()
+        {
+            duration -= 1;
+            if (duration <= 0)
+            {
+                RemoveEffect(player);
+                player.Delete(this);
+
+            }
+        }
+    }
+
+    public class StrengthEffect : IPotionEffect
+    {
+        public int duration = 5;
+        public Player player;
+
+
+        public StrengthEffect(Player player) { this.player = player; }
+        public void ApplyEffect(Player player)
+        {
+            player.Strength += 5;
+        }
+        public void RemoveEffect(Player player)
+        {
+            player.Strength -= 5;
+        }
+        public string NewName(string name)
+        {
+            return "Strength " + name;
+        }
+        public int Get_duration()
+        {
+            return duration;
+        }
+        public void Update()
+        {
+            duration -= 1;
+           
+            if (duration <= 0)
+            {
+                RemoveEffect(player);
+                player.Delete(this);
+
+            }
+        }
+    }
+
+    public class LuckyEffect : IPotionEffect
+    {
+        private int duration = 5;
+        private Player player;
+
+        private int original_luck;
+
+        public LuckyEffect(Player player)
+        {
+            this.player = player;
+            original_luck = player.Luck;
+        }
+
+        public void ApplyEffect(Player player)
+        {
+            player.Luck += 1;
+        }
+
+        public void RemoveEffect(Player player)
+        {
+            player.Luck = original_luck;
+        }
+
+        public string NewName(string name)
+        {
+            return "Lucky " + name;
+        }
+
+        public int Get_duration()
+        {
+            return duration;
+        }
+
+        public void Update()
+        {
+            duration--;
+            if (duration > 0)
+            {
+                player.Luck += 1;
+            }
+            else
+            {
+                RemoveEffect(player);
+                player.Delete(this);
+
+            }
+        }
+    }
 
 
 }

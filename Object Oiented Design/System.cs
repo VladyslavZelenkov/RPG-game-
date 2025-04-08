@@ -69,7 +69,17 @@ namespace Object_Oiented_Design
             Console.WriteLine(text);
         }
 
+        public void UpdatePotionEffects(Dictionary<Potion, int> activePotions)
+        {
+            int y = 2;
+            WriteLine(75, y, "🧪 Active Potion Effects:");
 
+            foreach (var entry in activePotions)
+            {
+                y++;
+                WriteLine(75, y, $"{entry.Key.Name}: {entry.Value} turns left");
+            }
+        }
         public void Stats(Player player, List<Item> items, List<Potion> potions)
         {
             int X = 0;
@@ -128,6 +138,10 @@ namespace Object_Oiented_Design
                 Console.SetCursorPosition(42, 25);
                 Console.WriteLine("Standing on: Nothing");
             }
+        }
+        public void Not_valid_action(ConsoleKey key)
+        {
+            WriteLine(42, 27, $"'{key}' is not a valid action key.");
         }
 
         public void ShowInstructions(List<string> instructions)

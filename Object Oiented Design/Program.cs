@@ -42,6 +42,7 @@ namespace Object_Oiented_Design
             //GameStateManager.Instance.Initialize(player, map, items, height, width);
             //DungeonBuilder dungeonBuilder = new DungeonBuilder();
             //InitializeMap();
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
 
             dungeon = DungeonBuilder.BuildEmptyDungeon()
                     .SetSize(40, 20)
@@ -50,7 +51,7 @@ namespace Object_Oiented_Design
                     .Chambers(3)
                     .ConnectRooms()
                     .AddItems()
-                    .AddPotions()
+                    .AddPotions(player)
                     .AddEnemies()
                     .Build();
             
@@ -72,6 +73,7 @@ namespace Object_Oiented_Design
                 GameStateManager.Instance.Map(map, player, items, enemies, potions);
                 GameStateManager.Instance.Stats(player, items, potions);
                 GameStateManager.Instance.ShowInstructions(instructions);
+                GameStateManager.Instance.UpdatePotionEffects(player.activePotions);
                 Obtain_Action();
             }
 
@@ -232,85 +234,42 @@ namespace Object_Oiented_Design
         }
 
 
-        //public void Map()
-        //{
-        //    for (int y = 0; y < height; y++)
-        //    {
-        //        for (int x = 0; x < width; x++)
-        //        {
-        //            if (player.x == x && player.y == y)
-        //            {
-        //                Console.Write('#');
-        //            }
-        //            else
-        //            {
-        //                Item? item = items.FirstOrDefault(it => it.x == x && it.y == y);
-        //                if (item != null)
-        //                    Console.Write(item.Symbol);
-        //                else
-        //                    Console.Write(map[y, x]);
-        //            }
-        //        }
-        //        Console.WriteLine();
-        //    }
-        //}
-
-        //public void Stats()
-        //{
-        //    int handsX = 0;
-        //    int handsY = 0;
-        //    Console.WriteLine("Player Stats:");
-        //    Console.WriteLine($"Strength: {player.Strength}");
-        //    Console.WriteLine($"Dexterity: {player.Dexterity}");
-        //    Console.WriteLine($"Health: {player.Health}");
-        //    Console.WriteLine($"Luck: {player.Luck}");
-        //    Console.WriteLine($"Aggression: {player.Aggression}");
-        //    Console.WriteLine($"Wisdom: {player.Wisdom}");
-        //    Console.WriteLine($"Coins: {player.Coins}");
-        //    Console.WriteLine($"Gold: {player.Gold}");
-        //    Console.Write("Inventory: ");
-        //    if (player.Inventory.Count == 0)
-        //    {
-        //        Console.Write("Empty");
-        //    }
-        //    else
-        //    {
-        //        for (int i = 0; i < player.Inventory.Count; i++)
-        //        {
-        //            Console.Write(player.Inventory[i].Name);
-        //            if (i < player.Inventory.Count - 1)
-        //            {
-        //                Console.Write(", ");
-        //            }
-        //        }
-        //    }
-
-        //    int handX = handsX + 42;
-        //    int handY = handsY + 20;
-
-        //    Console.SetCursorPosition(handX, handY);
-        //    Console.WriteLine($"Right Hand: {(player.right_hand != null ? player.right_hand.Name : "Empty")}");
-
-        //    Console.SetCursorPosition(handX, handY + 1);
-        //    Console.WriteLine($"Left Hand: {(player.left_hand != null ? player.left_hand.Name : "Empty")}");
-
-
-        //    Item? item = items.FirstOrDefault(i => i.x == player.x && i.y == player.y);
-        //    if (item != null)
-        //    {
-        //        Console.SetCursorPosition(42, 25);
-        //        Console.WriteLine($"Standing on: {item.Name}");
-        //    }
-        //    else
-        //    {
-        //        Console.SetCursorPosition(42, 25);
-        //        Console.WriteLine("Standing on: Nothing");
-        //    }
-        //}
-
-
-
         public void Obtain_Action()
+        {
+            
+            //Handler moveUp = new MoveUp();
+            //Handler moveLeft = new MoveLeft();
+            //Handler moveDown = new MoveDown();
+            //Handler moveRight = new MoveRight();
+            //Handler pickUpItem = new PickUpItem();
+            //Handler equipItem = new EquipItem();
+            //Handler unequipItem = new UnequipItem();
+            //Handler throw_inventory = new Throw_inventory();
+            //Handler drink_potion = new Drink_potion();
+
+          
+            //moveUp.SetNext(moveLeft);
+            //moveLeft.SetNext(moveDown);
+            //moveDown.SetNext(moveRight);
+            //moveRight.SetNext(pickUpItem);
+            //pickUpItem.SetNext(equipItem);
+            //equipItem.SetNext(unequipItem);
+            //unequipItem.SetNext(throw_inventory);
+            //throw_inventory.SetNext(drink_potion);
+
+            
+            //ConsoleKey key = Console.ReadKey(true).Key;
+
+            
+            //moveUp.Handle(key, player, map, items, enemies, potions);
+            //player.Notify();
+            KeyHandlerChain chain = new KeyHandlerChain();
+            chain.HandleInput(player, map, items, enemies, potions);
+        }
+
+
+
+        public void Obtain_Action_temp()
         {
             ConsoleKey key = Console.ReadKey(true).Key;
 
@@ -326,7 +285,6 @@ namespace Object_Oiented_Design
                 case ConsoleKey.U:
                     {
                         Console.SetCursorPosition(42, 1);
-                        //Console.WriteLine("Choose a hand to unequip from (0 or 1)");
                         GameStateManager.Instance.WriteLine(42, 1, "Choose a hand to unequip from (0 or 1)");
                         ConsoleKey key_2 = Console.ReadKey(true).Key;
                         switch (key_2)
@@ -338,6 +296,7 @@ namespace Object_Oiented_Design
                         break;
 
                     }
+                case ConsoleKey.Z: player.Throw_inventory(map, items); break;
 
             }
         }

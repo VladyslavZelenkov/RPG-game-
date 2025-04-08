@@ -223,12 +223,15 @@ namespace Object_Oiented_Design
         }
 
 
-        public DungeonBuilder AddPotions()
+        public DungeonBuilder AddPotions(Player player)
         {
+            List<Func<Player, IPotionEffect>> potionEffects = new List<Func<Player, IPotionEffect>>
+            {
+                p => new HealingEffect(p),
+                p => new StrengthEffect(p),
+                p => new LuckyEffect(p)
+            };
 
-            List<Potion> possible_potions = new List<Potion>();
-
-            possible_potions.Add(new Potion(0, 0, "Healing potion", 'o'));
             int potions = 3;
 
             for (int i = 0; i < potions; i++)
@@ -239,11 +242,17 @@ namespace Object_Oiented_Design
                     x = rand.Next(1, dungeon.width - 1);
                     y = rand.Next(1, dungeon.height - 1);
                 }
-                while (dungeon.map[y, x] != ' ' && dungeon.items.FirstOrDefault(it => it.x == x && it.y == y)!=null && dungeon.enemies.FirstOrDefault(it => it.x == x && it.y == y) != null);
+                while (dungeon.map[y, x] != ' ' && dungeon.items.Any(it => it.x == x && it.y == y) && dungeon.enemies.Any(it => it.x == x && it.y == y));
+
                 dungeon.map[y, x] = ' ';
-                Potion selectedPotion = possible_potions[rand.Next(possible_potions.Count)];
-                dungeon.potions.Add(new Potion(x, y, selectedPotion.Name, selectedPotion.Symbol));
+
+                IPotionEffect selectedEffect = potionEffects[rand.Next(potionEffects.Count)](player);
+
+                Potion newPotion = new Potion(x, y, "Potion", 'o', selectedEffect);
+
+                dungeon.potions.Add(newPotion);
             }
+
             return this;
         }
 
