@@ -14,17 +14,20 @@ namespace Object_Oiented_Design
         public string Name { get; set; } 
         public char Symbol { get; set; } 
         public int Health { get; set; } 
-        public int AttackDamage { get; set; }
+
+        public int Defence { get; set; }
+        public int Damage { get; set; }
 
         public Random rand = new Random();
-        public Enemy(int _x, int _y, string name, char symbol, int health, int attackDamage)
+        public Enemy(int _x, int _y, string name, char symbol, int health, int defence, int attackDamage)
         {
             x = _x;
             y = _y;
             Name = name;
             Symbol = symbol;
             Health = health;
-            AttackDamage = attackDamage;
+            Defence = defence;
+            Damage = attackDamage;
         }
 
         public void Move(Dungeon dungeon)

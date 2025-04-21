@@ -5,20 +5,65 @@ using System.Linq.Expressions;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace Object_Oiented_Design
 {
     public interface IItem
     {
-        int x { get; }
-        int y { get; }
+        int x { get; set; }
+        int y { get; set; }
         string Name { get; }
         char Symbol { get; }
         int Damage { get; }
         bool Holdable { get; }
         bool TwoHanded { get; }
-
+        IVisitableItem? Get_visitable();
     }
+
+    public interface IVisitableItem : IItem
+    {
+       void Accept(IVisitor visitor);
+    }
+
+    public class HeavyWeapon : Item, IVisitableItem
+    {
+        public HeavyWeapon(int x, int y, string name, char symbol, bool twoHanded = true, int damage = 0)
+        : base(x, y, name, symbol, true, twoHanded, damage) { }
+
+        public void Accept(IVisitor visitor) => visitor.Visit(this);
+        public override IVisitableItem? Get_visitable()
+        {
+
+            return this;
+        }
+    }
+
+    public class LightWeapon : Item, IVisitableItem
+    {
+        public LightWeapon(int x, int y, string name, char symbol, bool twoHanded = false, int damage = 0)
+        : base(x, y, name, symbol, true, twoHanded, damage) { }
+
+        public void Accept(IVisitor visitor) => visitor.Visit(this);
+        public override IVisitableItem? Get_visitable()
+        {
+            return this;
+        }
+    }
+    public class MagicWeapon : Item, IVisitableItem
+    {
+        public MagicWeapon(int x, int y, string name, char symbol, bool twoHanded = false, int damage = 0)
+        : base(x, y, name, symbol, true, twoHanded, damage) { }
+
+        public void Accept(IVisitor visitor) => visitor.Visit(this);
+        public override IVisitableItem? Get_visitable()
+        {
+            return this;
+        }
+    }
+
+
+
     public class Item : IItem
     {
         public int x { get; set; }
@@ -31,60 +76,65 @@ namespace Object_Oiented_Design
 
         public Item(int _x, int _y, string name, char symbol, bool holdable, bool twoHanded = false, int damage = 0)
         {
-            Holdable = holdable;
             x = _x;
             y = _y;
             Name = name;
             Symbol = symbol;
-            Damage = damage;
+            Holdable = holdable;
             TwoHanded = twoHanded;
+            Damage = damage;
         }
+
+        public virtual IVisitableItem? Get_visitable() => null;
     }
 
 
     public abstract class ItemDecorator : IItem
     {
-        protected IItem _Item;
+        protected IItem _item;
 
-        public virtual char Symbol => _Item.Symbol;
-        public virtual int x => _Item.x;
-        public virtual int y => _Item.y;
-
-        public virtual string Name => _Item.Name;
-        public virtual int Damage => _Item.Damage;
-
-        public virtual bool Holdable => _Item.Holdable;
-        public virtual bool TwoHanded => _Item.TwoHanded;
         public ItemDecorator(IItem item)
         {
-            _Item = item;
+            _item = item;
         }
+
+        public virtual int x { get => _item.x; set => _item.x = value; }
+        public virtual int y { get => _item.y; set => _item.y = value; }
+        public virtual char Symbol => _item.Symbol;
+        public virtual string Name => _item.Name;
+        public virtual int Damage => _item.Damage;
+        public virtual bool Holdable => _item.Holdable;
+        public virtual bool TwoHanded => _item.TwoHanded;
+
+        public virtual IVisitableItem? Get_visitable() => _item.Get_visitable();
     }
+
 
     public class UnluckyDecorator : ItemDecorator
     {
         public UnluckyDecorator(IItem item) : base(item) { }
-        public override string Name => _Item.Name + "(Unlucky)";
-        public override int Damage => _Item.Damage - 5;
+        public override string Name => _item.Name + "(Unlucky)";
+        public override int Damage => _item.Damage - 5;
 
     }
 
     public class PowerfulDecorator : ItemDecorator
     {
         public PowerfulDecorator(IItem item) : base(item) { }
-        public override string Name => _Item.Name + "(Powerful)";
-        public override int Damage => _Item.Damage + 5;
+        public override string Name => _item.Name + "(Powerful)";
+        public override int Damage => _item.Damage + 5;
+        
     }
     public class CursedDecorator : ItemDecorator
     {
         public CursedDecorator(IItem item) : base(item) { }
-        public override string Name => _Item.Name + " (Cursed)";
-        public override int Damage => _Item.Damage - 10;
+        public override string Name => _item.Name + " (Cursed)";
+        public override int Damage => _item.Damage - 10;
     }
     public class LightDecorator : ItemDecorator
     {
         public LightDecorator(IItem item) : base(item) { }
-        public override string Name => _Item.Name + " (Light)";
+        public override string Name => _item.Name + " (Light)";
         public override bool TwoHanded => false;
     }
 

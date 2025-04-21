@@ -15,7 +15,7 @@ namespace Object_Oiented_Design
             nextHandler = handler;
         }
 
-        public abstract bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions);
+        public abstract bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions);
     }
 
     public class KeyHandlerChain
@@ -40,12 +40,17 @@ namespace Object_Oiented_Design
             {
                 current = Add(current, new EquipItem());
                 current = Add(current, new UnequipItem());
+                current = Add(current, new NormalAttackHandler());
+                current = Add(current, new StealthAttackHandler());
+                current = Add(current, new MagicAttackHandler());
             }
 
             if (dungeon.potions.Any())
                 current = Add(current, new Drink_potion());
 
             current = Add(current, new Throw_inventory());
+            current = Add(current, new Attack());
+            
 
             Add(current, new TerminatorHandler());
 
@@ -57,7 +62,7 @@ namespace Object_Oiented_Design
             return next;
         }
 
-        public void HandleInput(Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public void HandleInput(Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             ConsoleKey key = Console.ReadKey(true).Key;
             head.Handle(key, player, map, items, enemies, potions);
@@ -68,7 +73,7 @@ namespace Object_Oiented_Design
     public class MoveUp : Handler
     {
         
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             
             if (key == ConsoleKey.W)
@@ -90,7 +95,7 @@ namespace Object_Oiented_Design
 
     public class MoveLeft : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.A)
             {
@@ -109,7 +114,7 @@ namespace Object_Oiented_Design
     }
     public class MoveDown : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.S)
             {
@@ -128,7 +133,7 @@ namespace Object_Oiented_Design
 
     public class MoveRight : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.D)
             {
@@ -148,7 +153,7 @@ namespace Object_Oiented_Design
 
     public class PickUpItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.E)
             {
@@ -166,7 +171,7 @@ namespace Object_Oiented_Design
 
     public class EquipItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.I)
             {
@@ -185,7 +190,7 @@ namespace Object_Oiented_Design
 
     public class UnequipItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.U)
             {
@@ -212,7 +217,7 @@ namespace Object_Oiented_Design
     }
     public class Throw_inventory : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.Z)
             {
@@ -229,7 +234,7 @@ namespace Object_Oiented_Design
 
     public class Drink_potion : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             if (key == ConsoleKey.T)
             {
@@ -243,9 +248,93 @@ namespace Object_Oiented_Design
             return false;
         }
     }
+    public class NormalAttackHandler : Handler
+    {
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        {
+            if (key == ConsoleKey.N)
+            {
+                player.CurrentAttackVisitor = new NormalAttack(player);
+                return true;
+            }
+            else if(nextHandler != null)
+            {
+                return nextHandler.Handle(key, player, map, items, enemies, potions);
+            }
+            return false;
+        }
+    }
+    public class StealthAttackHandler : Handler
+    {
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        {
+            if (key == ConsoleKey.H)
+            {
+                player.CurrentAttackVisitor = new StealthAttack(player);
+                return true;
+            }
+            else if (nextHandler != null)
+            {
+                return nextHandler.Handle(key, player, map, items, enemies, potions);
+            }
+            return false;
+        }
+    }
+    public class MagicAttackHandler : Handler
+    {
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        {
+            if (key == ConsoleKey.M)
+            {
+                player.CurrentAttackVisitor = new MagicAttack(player);
+                return true;
+            }
+            else if (nextHandler != null)
+            {
+                return nextHandler.Handle(key, player, map, items, enemies, potions);
+            }
+            return false;
+        }
+    }
+
+    public class Attack : Handler
+    {
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        {
+            if (key == ConsoleKey.F)
+            {
+                Enemy? nearbyEnemy = enemies.FirstOrDefault(e =>(Math.Abs(e.x - player.x) + Math.Abs(e.y - player.y)) == 1);
+                if (nearbyEnemy == null)
+                {
+                    return true;
+                }
+
+                int damage_done = Math.Max(0, player.Damage - nearbyEnemy.Defence);
+                nearbyEnemy.Health -= damage_done;
+                if (nearbyEnemy.Health <= 0)
+                {
+                    enemies.Remove(nearbyEnemy);
+                    return true;
+                }
+                int damage_back = Math.Max(0, nearbyEnemy.Damage - player.Defence);
+                player.Health -= damage_back;
+
+                if (player.Health <= 0)
+                {
+                    Environment.Exit(0);
+                }
+                return true;
+            }
+            else if (nextHandler != null)
+            {
+                return nextHandler.Handle(key, player, map, items, enemies, potions);
+            }
+            return false;
+        }
+    }
     public class TerminatorHandler : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             
             return false;

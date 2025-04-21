@@ -4,15 +4,18 @@ using System.Numerics;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Runtime;
+using System.Transactions;
 
 namespace Object_Oiented_Design
 {
+    public enum AttackType { Normal, Magic, Stealth }
     public class Player : ISubject
     {
         public int x { get; set; }
         public int y { get; set; }
 
-
+        public int Damage {  get; set; }
+        public int Defence { get; set; }
         public int Strength { get; set; }
         public int Dexterity { get; set; }
         public int Health { get; set; }
@@ -21,17 +24,20 @@ namespace Object_Oiented_Design
         public int Wisdom { get; set; }
         public int Coins { get; set; }
         public int Gold { get; set; }
-        public List<Item> Inventory { get; private set; }
+        public List<IItem> Inventory { get; private set; }
 
-        public Item? right_hand;
-        public Item? left_hand;
+        public IItem? right_hand;
+        public IItem? left_hand;
 
         public Dictionary<Potion, int> activePotions = new Dictionary<Potion, int>();
 
+        public IVisitor CurrentAttackVisitor { get; set; } = new NormalAttack(null);
         public Player(int _x, int _y)
         {
             x = _x;
             y = _y;
+            Damage = 5; 
+            Defence = 0;
             Strength = 10;
             Dexterity = 8;
             Health = 20;
@@ -40,7 +46,7 @@ namespace Object_Oiented_Design
             Wisdom = 6;
             Coins = 0;
             Gold = 0;
-            Inventory = new List<Item>();
+            Inventory = new List<IItem>();
             right_hand = null;
             left_hand = null;
         }
@@ -79,7 +85,6 @@ namespace Object_Oiented_Design
             Notify(); 
             
         }
-
         /// ///////////////////////////////////////////////////////////////// not observer 
         public void Move(int command, char[,] map, List<Enemy> enemies)
         {
@@ -116,9 +121,9 @@ namespace Object_Oiented_Design
                 y = newY;
             }
         }
-        public void PickUpItem(List<Item> items, List<Potion> potions)
+        public void PickUpItem(List<IItem> items, List<Potion> potions)
         {
-            Item? item = items.FirstOrDefault(i => i.x == this.x && i.y == this.y);
+            IItem? item = items.FirstOrDefault(i => i.x == this.x && i.y == this.y);
             Potion? potion = potions.FirstOrDefault(i => i.x == this.x && i.y == this.y);
             if (item != null)
             {
@@ -138,7 +143,7 @@ namespace Object_Oiented_Design
 
 
 
-        public Item? Select()
+        public IItem? Select()
         {
             if (this.Inventory.Count == 0)
             {
@@ -215,7 +220,7 @@ namespace Object_Oiented_Design
 
         public void Equip_item()
         {
-            Item? item = Select();
+            IItem? item = Select();
             if (item == null)
             {
                 return;
@@ -267,9 +272,9 @@ namespace Object_Oiented_Design
                 left_hand = null;
             }
         }
-        public void Throw_item(char[,] map, List<Item> items)
+        public void Throw_item(char[,] map, List<IItem> items)
         {
-            Item? item = Select();
+            IItem? item = Select();
 
             if (item == null)
             {
@@ -315,14 +320,14 @@ namespace Object_Oiented_Design
             item.x = X; item.y = Y;
             items.Add(item);
         }
-        public void Throw_inventory(char[,] map, List<Item> items)
+        public void Throw_inventory(char[,] map, List<IItem> items)
         {
             if (this.Inventory.Count == 0)
             {
                 return;
             }
 
-            List<Item> thrown_items = this.Inventory.ToList();  
+            List<IItem> thrown_items = this.Inventory.ToList();  
             this.Inventory.Clear();
             if (right_hand != null)
             {
@@ -361,7 +366,10 @@ namespace Object_Oiented_Design
             }
         }
 
+        public void Attack(Enemy enemy)
+        {
 
+        }
         public void Drink_potion()
         {
             Potion? potion = null;
@@ -384,6 +392,75 @@ namespace Object_Oiented_Design
 
         }
 
+   
+        public void Set_Damage()
+        {
+            IVisitor visitor;
+            int total = 10;
+
+            switch (CurrentAttackVisitor)
+            {
+                case NormalAttack: visitor = new NormalAttack(this); break;
+                case StealthAttack: visitor = new StealthAttack(this); break;
+                case MagicAttack: visitor = new MagicAttack(this); break;
+                default: visitor = new NormalAttack(this); break;
+            }
+
+
+            var right = right_hand?.Get_visitable();
+
+            if (right_hand != null && right_hand.Get_visitable() != null)
+            {
+                right.Accept(visitor);
+                total+= visitor.GetDamage();
+                if (right_hand.TwoHanded)
+                {
+                    this.Damage = total;
+                    return;
+                }
+            }
+            var left = left_hand?.Get_visitable();
+            if (left != null)
+            {
+                left.Accept(visitor);
+                total += visitor.GetDamage();
+            }
+
+            this.Damage = total;
+
+        }
+
+
+        public void Set_Defence()
+        {
+            var visitor = new Defence_Visitor(this);
+            int total = 0;
+            var right = right_hand?.Get_visitable();
+            if (right != null)
+            {
+                right.Accept(visitor);
+                total += visitor.GetDefence();
+
+                if (right_hand.TwoHanded) {
+                    this.Defence = total;
+                    return;
+                }
+            }
+            var left = left_hand?.Get_visitable();
+            if (left != null)
+            {
+                left.Accept(visitor);
+                total += visitor.GetDefence();
+            }
+
+            this.Defence = total;
+        }
+
+        public void UpdateCombatStats()
+        {
+            Set_Damage();
+            Set_Defence();
+        }
 
     }
 }

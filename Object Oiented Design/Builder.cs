@@ -49,7 +49,7 @@ namespace Object_Oiented_Design
         public char[,] map { get; private set; }
         public int width;
         public int height;
-        public List<Item> items { get; private set; } = new List<Item>();
+        public List<IItem> items { get; private set; } = new List<IItem>();
         public List<Enemy> enemies { get; private set; } = new List<Enemy>();
         public List<Potion> potions { get; private set; } = new List<Potion>();
 
@@ -258,12 +258,12 @@ namespace Object_Oiented_Design
 
         public DungeonBuilder AddItems()
         {
-            List<Item> possible_items_with_modifiers = new List<Item>
+            List<IVisitableItem> possible_items_with_modifiers = new List<IVisitableItem>
             {
-
-                new Item(0, 0, "Basic Sword", '/', true, false, 10),
-                new Item(0, 0, "Strong Sword", '!', true, false, 15),
-                new Item(0, 0, "Legendary Sword", '*', true, true, 25)
+                new LightWeapon(0, 0, "Basic Sword", '/', false, 10),
+                new LightWeapon(0, 0, "Strong Sword", '!', false, 15),
+                new HeavyWeapon(0, 0, "Legendary Sword", '*', true, 25),
+                new MagicWeapon(0, 0, "Magic Wand", '`', false, 25)
             };
             List<Item> possible_items_without_modifiers = new List<Item>
             {
@@ -290,7 +290,7 @@ namespace Object_Oiented_Design
                 }
                 while (dungeon.map[y, x] != ' ' && dungeon.enemies.FirstOrDefault(it => it.x == x && it.y == y) != null && dungeon.potions.FirstOrDefault(it => it.x == x && it.y == y) != null);
                 dungeon.map[y, x] = ' ';
-                Item selectedItem = possible_items_without_modifiers[rand.Next(possible_items_without_modifiers.Count)];
+                IItem selectedItem = possible_items_without_modifiers[rand.Next(possible_items_without_modifiers.Count)];
                 dungeon.items.Add(new Item(x, y, selectedItem.Name, selectedItem.Symbol, selectedItem.Holdable, selectedItem.TwoHanded, selectedItem.Damage));
             }
 
@@ -306,7 +306,7 @@ namespace Object_Oiented_Design
                 }
                 while (dungeon.map[y, x] != ' ' && dungeon.enemies.FirstOrDefault(it => it.x == x && it.y == y) != null && dungeon.potions.FirstOrDefault(it => it.x == x && it.y == y) != null);
                 dungeon.map[y, x] = ' ';
-                Item selectedItem = possible_items_with_modifiers[rand.Next(possible_items_with_modifiers.Count)];
+                IVisitableItem selectedItem = possible_items_with_modifiers[rand.Next(possible_items_with_modifiers.Count)];
                 IItem finalItem = selectedItem;
                 int decorators_quantity = rand.Next(3);
 
@@ -314,11 +314,14 @@ namespace Object_Oiented_Design
                 {
                     finalItem = decorators[rand.Next(decorators.Count)](finalItem);
                 }
-                dungeon.items.Add(new Item(x, y, finalItem.Name, finalItem.Symbol, finalItem.Holdable, finalItem.TwoHanded, finalItem.Damage));
+                finalItem.x = x;
+                finalItem.y = y;
+                dungeon.items.Add(finalItem);
             }
 
             return this;
         }
+
 
         public DungeonBuilder AddWeapons()
         {
@@ -351,7 +354,7 @@ namespace Object_Oiented_Design
 
         public DungeonBuilder AddEnemies()
         {
-            dungeon.enemies.Add(new Enemy(central_room.x, central_room.y, "Orc", '@', 5, 20));
+            dungeon.enemies.Add(new Enemy(central_room.x, central_room.y, "Orc", '@', 10, 3, 20));
             return this;
         }
 
@@ -441,7 +444,7 @@ namespace Object_Oiented_Design
             return this;
         }
 
-        public InstructionsBuilder Items_to_pick(List<Item> items)
+        public InstructionsBuilder Items_to_pick(List<IItem> items)
         {
             if (items.Count > 0)
             {
@@ -451,7 +454,7 @@ namespace Object_Oiented_Design
             return this;
         }
 
-        public InstructionsBuilder Items_eqipable(List<Item> items)
+        public InstructionsBuilder Items_eqipable(List<IItem> items)
         {
             if(items.FirstOrDefault(item => item.Holdable == true) != null)
             {

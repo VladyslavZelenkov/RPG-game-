@@ -24,7 +24,7 @@ namespace Object_Oiented_Design
         public Player player;
         public char[,] map = new char[height, width];
 
-        public List<Item> items = new List<Item>();
+        public List<IItem> items = new List<IItem>();
         public List<Enemy> enemies = new List<Enemy>();
         public List<Potion> potions = new List<Potion>();
         public static List<string> instructions;
@@ -75,6 +75,7 @@ namespace Object_Oiented_Design
                 GameStateManager.Instance.ShowInstructions(instructions);
                 GameStateManager.Instance.UpdatePotionEffects(player.activePotions);
                 Obtain_Action();
+                player.UpdateCombatStats();
             }
 
         }
@@ -304,7 +305,7 @@ namespace Object_Oiented_Design
 
         public void PickUpItem()
         {
-            Item? item = items.FirstOrDefault(i => i.x == player.x && i.y == player.y);
+            IItem? item = items.FirstOrDefault(i => i.x == player.x && i.y == player.y);
             if (item != null)
             {
                 player.Inventory.Add(item);

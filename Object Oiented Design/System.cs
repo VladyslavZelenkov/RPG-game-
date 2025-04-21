@@ -22,7 +22,7 @@ namespace Object_Oiented_Design
             }
         }
  
-        public void Map(char[,] map, Player player, List<Item> items, List<Enemy> enemies, List<Potion> potions)
+        public void Map(char[,] map, Player player, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
         {
             for (int y = 0; y < map.GetLength(0); y++)
             {
@@ -34,7 +34,7 @@ namespace Object_Oiented_Design
                     }
                     else
                     {
-                        Item? item = items.FirstOrDefault(it => it.x == x && it.y == y);
+                        IItem? item = items.FirstOrDefault(it => it.x == x && it.y == y);
                         Enemy? enemy = enemies.FirstOrDefault(it => it.x == x && it.y == y);
                         Potion? potion = potions.FirstOrDefault(it => it.x == x && it.y == y);
                         if (item != null)
@@ -80,12 +80,14 @@ namespace Object_Oiented_Design
                 WriteLine(75, y, $"{entry.Key.Name}: {entry.Value} turns left");
             }
         }
-        public void Stats(Player player, List<Item> items, List<Potion> potions)
+        public void Stats(Player player, List<IItem> items, List<Potion> potions)
         {
             int X = 0;
             int Y = 20;
             Console.SetCursorPosition(X, Y);
             Console.WriteLine("Player Stats:");
+            //Console.WriteLine($"Damage: {player.Damage}");
+            //Console.WriteLine($"Defence: {player.Defence}");
             Console.WriteLine($"Strength: {player.Strength}");
             Console.WriteLine($"Dexterity: {player.Dexterity}");
             Console.WriteLine($"Health: {player.Health}");
@@ -121,7 +123,7 @@ namespace Object_Oiented_Design
             Console.WriteLine($"Left Hand: {(player.left_hand != null ? player.left_hand.Name : "Empty")}");
 
 
-            Item? item = items.FirstOrDefault(i => i.x == player.x && i.y == player.y);
+            IItem? item = items.FirstOrDefault(i => i.x == player.x && i.y == player.y);
             Potion? potion = potions.FirstOrDefault(i => i.x == player.x && i.y == player.y);
             if (item != null)
             {
@@ -138,6 +140,23 @@ namespace Object_Oiented_Design
                 Console.SetCursorPosition(42, 25);
                 Console.WriteLine("Standing on: Nothing");
             }
+            this.WriteLine(X + 15, Y + 1, $"Damage: {player.Damage}");
+            this.WriteLine(X + 15, Y + 2, $"Defence: {player.Defence}");
+            
+            string Attack_stats = string.Empty;
+            if (player.CurrentAttackVisitor is NormalAttack)
+            {
+                Attack_stats = "Normal";
+            }
+            else if (player.CurrentAttackVisitor is StealthAttack)
+            {
+                Attack_stats = "Stealth";
+            }
+            else if(player.CurrentAttackVisitor is MagicAttack)
+            {
+                Attack_stats = "Magic";
+            }
+            this.WriteLine(handX, handY + 2, $"Stance: {Attack_stats}");
         }
         public void Not_valid_action(ConsoleKey key)
         {
@@ -158,7 +177,7 @@ namespace Object_Oiented_Design
         }
 
 
-        public Item? Select(Player player)
+        public IItem? Select(Player player)
         {
             if (player.Inventory.Count == 0)
             {
