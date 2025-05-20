@@ -8,7 +8,7 @@ namespace Object_Oiented_Design
 {
     public interface IObserver
     { 
-        public void Update(); 
+        public void Update(Player player); 
     }
 
     public interface ISubject

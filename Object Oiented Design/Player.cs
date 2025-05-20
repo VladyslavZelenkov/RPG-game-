@@ -9,6 +9,7 @@ using System.Transactions;
 namespace Object_Oiented_Design
 {
     public enum AttackType { Normal, Magic, Stealth }
+    public enum Player_action_enum { Move, Equip, Unequip, Drop, Drink_potion, Attack, Change_stance, Pick_up, Throw_item, Throw_inventory }
     public class Player : ISubject
     {
         public int x { get; set; }
@@ -31,7 +32,7 @@ namespace Object_Oiented_Design
 
         public Dictionary<Potion, int> activePotions = new Dictionary<Potion, int>();
 
-        public IVisitor CurrentAttackVisitor { get; set; } = new NormalAttack(null);
+        public IVisitor CurrentAttackVisitor { get; set; }
         public Player(int _x, int _y)
         {
             x = _x;
@@ -49,6 +50,7 @@ namespace Object_Oiented_Design
             Inventory = new List<IItem>();
             right_hand = null;
             left_hand = null;
+            CurrentAttackVisitor = new NormalAttack(this);
         }
 
         public List<IObserver> observers = new List<IObserver>();
@@ -67,7 +69,7 @@ namespace Object_Oiented_Design
         {
             foreach (var observer in observers.ToList()) 
             {
-                observer.Update(); 
+                observer.Update(this); 
             }
             foreach(var potion in activePotions.Keys.ToList())
             {
@@ -217,28 +219,22 @@ namespace Object_Oiented_Design
                 }
             }
         }
-
-        public void Equip_item()
+        public void EquipItemByIndex(int index)
         {
-            IItem? item = Select();
-            if (item == null)
-            {
+            if (index < 0 || index >= Inventory.Count)
                 return;
-            }
 
-            if (!item.Holdable)
-            {
-                return;
-            }
+            var item = Inventory[index];
+            Equip_item(item); 
+        }
+        public void Equip_item(IItem item)
+        {
+            if (!item.Holdable) return;
 
             if (item.TwoHanded)
             {
-                if (right_hand == null && left_hand == null)
-                {
-                    right_hand = item;
-                    left_hand = item;
-                }
-
+                right_hand = item;
+                left_hand = item;
             }
             else
             {
@@ -246,14 +242,45 @@ namespace Object_Oiented_Design
                 {
                     right_hand = item;
                 }
-                else if (left_hand == null)
-                {
-                    left_hand = item;
-                }
-
+                else if (left_hand == null) left_hand = item;
             }
         }
-        public void Unequip_item(int hand) // 0 - for right, 1 - for left
+        //public void Equip_item()
+        //{
+        //    IItem? item = Select();
+        //    if (item == null)
+        //    {
+        //        return;
+        //    }
+
+        //    if (!item.Holdable)
+        //    {
+        //        return;
+        //    }
+
+        //    if (item.TwoHanded)
+        //    {
+        //        if (right_hand == null && left_hand == null)
+        //        {
+        //            right_hand = item;
+        //            left_hand = item;
+        //        }
+
+        //    }
+        //    else
+        //    {
+        //        if (right_hand == null)
+        //        {
+        //            right_hand = item;
+        //        }
+        //        else if (left_hand == null)
+        //        {
+        //            left_hand = item;
+        //        }
+
+        //    }
+        //}
+        public void Unequip_item(int hand) 
         {
             if (hand == 0 && right_hand != null)
             {
@@ -405,7 +432,7 @@ namespace Object_Oiented_Design
                 case MagicAttack: visitor = new MagicAttack(this); break;
                 default: visitor = new NormalAttack(this); break;
             }
-
+            visitor = CurrentAttackVisitor;
 
             var right = right_hand?.Get_visitable();
 

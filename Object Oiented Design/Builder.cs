@@ -26,14 +26,6 @@ namespace Object_Oiented_Design
             height = _height;
         }
 
-        //public bool intersects(Rectangle other)
-        //{
-        //    if (r_b.Item2>=other.r_t.Item2 || r_t.Item2 <= other.r_b.Item2 || l_t.Item1>=other.r_t.Item1 || r_t.Item1 <= other.l_t.Item1)
-        //    {
-        //        return false;
-        //    }
-        //    return true;
-        //}
         public bool intersects(Rectangle other)
         {
 
@@ -223,13 +215,13 @@ namespace Object_Oiented_Design
         }
 
 
-        public DungeonBuilder AddPotions(Player player)
+        public DungeonBuilder AddPotions()
         {
-            List<Func<Player, IPotionEffect>> potionEffects = new List<Func<Player, IPotionEffect>>
+            List<Func<IPotionEffect>> potionEffects = new List<Func<IPotionEffect>>
             {
-                p => new HealingEffect(p),
-                p => new StrengthEffect(p),
-                p => new LuckyEffect(p)
+                () => new HealingEffect(),
+                () => new StrengthEffect(),
+                () => new LuckyEffect()
             };
 
             int potions = 3;
@@ -246,7 +238,7 @@ namespace Object_Oiented_Design
 
                 dungeon.map[y, x] = ' ';
 
-                IPotionEffect selectedEffect = potionEffects[rand.Next(potionEffects.Count)](player);
+                IPotionEffect selectedEffect = potionEffects[rand.Next(potionEffects.Count)]();
 
                 Potion newPotion = new Potion(x, y, "Potion", 'o', selectedEffect);
 

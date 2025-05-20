@@ -7,16 +7,79 @@ using System.Timers;
 
 namespace Object_Oiented_Design
 {
+    //class Program
+    //{
+    //    static void Main(string[] args)
+    //    {
+    //        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+
+    //        Task.Run(() =>
+    //        {
+    //            try
+    //            {
+    //                Console.WriteLine("Starting Server...");
+    //                Server server = new Server(5555);
+    //            }
+    //            catch (Exception ex)
+    //            {
+    //                Console.WriteLine("Server failed: " + ex.Message);
+    //            }
+    //        });
+
+
+    //        Thread.Sleep(1000);
+
+    //        Task.Run(() =>
+    //        {
+    //            try
+    //            {
+    //                Console.WriteLine("Starting Client...");
+    //                Client client = new Client("127.0.0.1", 5555, 0);
+    //            }
+    //            catch (Exception ex)
+    //            {
+    //                Console.WriteLine("Client failed: " + ex.Message);
+    //            }
+    //        });
+
+    //        while (true) { }
+    //    }
+    //}
     class Program
     {
-        static void Main()
+        
+        static void Main(string[] args)
         {
-            Game game = new Game();
-            game.Start();
+            int quantity = 0;
+            Console.Write("Start as (S)erver or (C)lient? ");
+            ConsoleKey key = Console.ReadKey(true).Key;
+
+            if (key == ConsoleKey.S)
+            {
+                Console.WriteLine("Starting server...");
+                Server server = new Server(5555);
+
+
+                while (true) Thread.Sleep(1000);
+            }
+            else if (key == ConsoleKey.C)
+            {
+                Console.WriteLine("Starting client...");
+                Thread.Sleep(500);
+
+                int clientId = new Random().Next(0, 10000);
+                Client client = new Client("127.0.0.1", 5555, clientId);
+                quantity++; 
+            }
+            else
+            {
+                Console.WriteLine("Invalid input.");
+            }
         }
     }
 
-    
+
     class Game
     {
         public const int height = 20;
@@ -51,7 +114,7 @@ namespace Object_Oiented_Design
                     .Chambers(3)
                     .ConnectRooms()
                     .AddItems()
-                    .AddPotions(player)
+                    .AddPotions()
                     .AddEnemies()
                     .Build();
             
@@ -265,7 +328,7 @@ namespace Object_Oiented_Design
             //moveUp.Handle(key, player, map, items, enemies, potions);
             //player.Notify();
             KeyHandlerChain chain = new KeyHandlerChain(dungeon);
-            chain.HandleInput(player, map, items, enemies, potions);
+            //chain.HandleInput(player, map, items, enemies, potions);
         }
 
 
@@ -281,7 +344,7 @@ namespace Object_Oiented_Design
                 case ConsoleKey.S: player.Move(2, map, enemies); break; // Down
                 case ConsoleKey.D: player.Move(3, map, enemies); break; // Right
                 case ConsoleKey.E: PickUpItem(); break;
-                case ConsoleKey.I: player.Equip_item(); break;
+                //case ConsoleKey.I: player.Equip_item(); break;
                 case ConsoleKey.Q: player.Throw_item(map, items); break;
                 case ConsoleKey.U:
                     {
@@ -316,5 +379,6 @@ namespace Object_Oiented_Design
                 items.Remove(item);
             }
         }
+
     }
 }

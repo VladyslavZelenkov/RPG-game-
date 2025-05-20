@@ -15,7 +15,7 @@ namespace Object_Oiented_Design
             nextHandler = handler;
         }
 
-        public abstract bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions);
+        public abstract bool Handle(KeyInputMessage key_message, Game_2 game);
     }
 
     public class KeyHandlerChain
@@ -62,10 +62,9 @@ namespace Object_Oiented_Design
             return next;
         }
 
-        public void HandleInput(Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public void HandleInput(KeyInputMessage key_message, Game_2 game)
         {
-            ConsoleKey key = Console.ReadKey(true).Key;
-            head.Handle(key, player, map, items, enemies, potions);
+            head.Handle(key_message, game);
         }
     }
 
@@ -73,21 +72,25 @@ namespace Object_Oiented_Design
     public class MoveUp : Handler
     {
         
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
             
-            if (key == ConsoleKey.W)
+            if (key_message.Key == "W")
             {
-                player.Move(0, map, enemies);
-                player.Notify();
+
+                game.players[key_message.ClientId].Move(0, game.map, game.enemies);
+                game.players[key_message.ClientId].Notify();
                 return true;
             }
                 
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+
+                return nextHandler.Handle(key_message, game);
 
             }
+
+
             return false;
                 
         }
@@ -95,75 +98,84 @@ namespace Object_Oiented_Design
 
     public class MoveLeft : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.A)
+
+            if (key_message.Key == "A")
             {
-                player.Move(1, map, enemies);
-                player.Notify();
+                game.players[key_message.ClientId].Move(1, game.map, game.enemies);
+                game.players[key_message.ClientId].Notify();
                 return true;
             }
-                
+
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
+
             }
             return false;
-                
+
         }
     }
     public class MoveDown : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.S)
+
+            if (key_message.Key == "S")
             {
-                player.Move(2, map, enemies);
-                player.Notify();
+
+                game.players[key_message.ClientId].Move(2, game.map, game.enemies);
+                game.players[key_message.ClientId].Notify();
                 return true;
-            } 
+            }
+
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
-                
+                return nextHandler.Handle(key_message, game);
+
             }
             return false;
+
         }
     }
 
     public class MoveRight : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.D)
+
+            if (key_message.Key == "D")
             {
-                player.Move(3, map, enemies);
-                player.Notify();
+                game.players[key_message.ClientId].Move(3, game.map, game.enemies);
+                game.players[key_message.ClientId].Notify();
                 return true;
             }
-                
+
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
+
             }
             return false;
+
         }
     }
 
 
     public class PickUpItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.E)
+            if (key_message.Key == "E")
             {
-                player.PickUpItem(items, potions);
+                game.players[key_message.ClientId].PickUpItem(game.items, game.potions);
                 return true;
             }
                 
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
@@ -171,62 +183,65 @@ namespace Object_Oiented_Design
 
     public class EquipItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.I)
+            if (key_message.Key == "I")
             {
-                player.Equip_item();
-                return true;
+
+                if (key_message.ItemIndex.HasValue && key_message.ItemIndex.Value >= 0 && key_message.ItemIndex.Value < game.players[key_message.ClientId].Inventory.Count)
+                {
+                    game.players[key_message.ClientId].EquipItemByIndex(key_message.ItemIndex.Value);
+                    return true;
+                }
+
+                return false;
             }
-                
+
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
-                
+                return nextHandler.Handle(key_message, game);
             }
-            return false;  
+            return false;
         }
     }
 
     public class UnequipItem : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.U)
+            if (key_message.Key == "U")
             {
-                GameStateManager.Instance.WriteLine(42, 1, "Choose a hand to unequip from (0 or 1)");
-                ConsoleKey key_2 = Console.ReadKey(true).Key;
-                if (key_2 == ConsoleKey.D0)
+                if (key_message.HandIndex == 0)
                 {
-                    player.Unequip_item(0);
+                    game.players[key_message.ClientId].Unequip_item(0);
                     return true;
                 }
-                else if (key_2 == ConsoleKey.D1)
+                else if (key_message.HandIndex == 1)
                 {
-                    player.Unequip_item(1);
+                    game.players[key_message.ClientId].Unequip_item(1);
                     return true;
                 }
                 return true;
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
     }
     public class Throw_inventory : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.Z)
+            if (key_message.Key == "Z")
             {
-                player.Throw_inventory(map, items);
+                game.players[key_message.ClientId].Throw_inventory(game.map, game.items);
                 return true;
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
@@ -234,64 +249,64 @@ namespace Object_Oiented_Design
 
     public class Drink_potion : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.T)
+            if (key_message.Key == "T")
             {
-                player.Drink_potion();
+                game.players[key_message.ClientId].Drink_potion();
                 return true;
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
     }
     public class NormalAttackHandler : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.N)
+            if (key_message.Key == "N")
             {
-                player.CurrentAttackVisitor = new NormalAttack(player);
+                game.players[key_message.ClientId].CurrentAttackVisitor = new NormalAttack(game.players[key_message.ClientId]);
                 return true;
             }
             else if(nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
     }
     public class StealthAttackHandler : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.H)
+            if (key_message.Key == "H")
             {
-                player.CurrentAttackVisitor = new StealthAttack(player);
+                game.players[key_message.ClientId].CurrentAttackVisitor = new StealthAttack(game.players[key_message.ClientId]);
                 return true;
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
     }
     public class MagicAttackHandler : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.M)
+            if (key_message.Key == "M")
             {
-                player.CurrentAttackVisitor = new MagicAttack(player);
+                game.players[key_message.ClientId].CurrentAttackVisitor = new MagicAttack(game.players[key_message.ClientId]);
                 return true;
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
@@ -299,27 +314,27 @@ namespace Object_Oiented_Design
 
     public class Attack : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
-            if (key == ConsoleKey.F)
+            if (key_message.Key == "F")
             {
-                Enemy? nearbyEnemy = enemies.FirstOrDefault(e =>(Math.Abs(e.x - player.x) + Math.Abs(e.y - player.y)) == 1);
+                Enemy? nearbyEnemy = game.enemies.FirstOrDefault(e =>(Math.Abs(e.x - game.players[key_message.ClientId].x) + Math.Abs(e.y - game.players[key_message.ClientId].y)) == 1);
                 if (nearbyEnemy == null)
                 {
                     return true;
                 }
 
-                int damage_done = Math.Max(0, player.Damage - nearbyEnemy.Defence);
+                int damage_done = Math.Max(0, game.players[key_message.ClientId].Damage - nearbyEnemy.Defence);
                 nearbyEnemy.Health -= damage_done;
                 if (nearbyEnemy.Health <= 0)
                 {
-                    enemies.Remove(nearbyEnemy);
+                    game.enemies.Remove(nearbyEnemy);
                     return true;
                 }
-                int damage_back = Math.Max(0, nearbyEnemy.Damage - player.Defence);
-                player.Health -= damage_back;
+                int damage_back = Math.Max(0, nearbyEnemy.Damage - game.players[key_message.ClientId].Defence);
+                game.players[key_message.ClientId].Health -= damage_back;
 
-                if (player.Health <= 0)
+                if (game.players[key_message.ClientId].Health <= 0)
                 {
                     Environment.Exit(0);
                 }
@@ -327,14 +342,14 @@ namespace Object_Oiented_Design
             }
             else if (nextHandler != null)
             {
-                return nextHandler.Handle(key, player, map, items, enemies, potions);
+                return nextHandler.Handle(key_message, game);
             }
             return false;
         }
     }
     public class TerminatorHandler : Handler
     {
-        public override bool Handle(ConsoleKey key, Player player, char[,] map, List<IItem> items, List<Enemy> enemies, List<Potion> potions)
+        public override bool Handle(KeyInputMessage key_message, Game_2 game)
         {
             
             return false;

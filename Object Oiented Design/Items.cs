@@ -146,6 +146,7 @@ namespace Object_Oiented_Design
         void RemoveEffect(Player player);
         public string NewName(string name);
         public int Get_duration();
+        public void Update(Player player);
     }
 
     public class Potion : Item
@@ -174,11 +175,11 @@ namespace Object_Oiented_Design
     public class HealingEffect : IPotionEffect
     {
         public int duration = 3;
-        public Player player;
 
-        public HealingEffect(Player player)
+
+        public HealingEffect()
         {
-            this.player = player;
+
         }
 
         public void ApplyEffect(Player player)
@@ -199,14 +200,13 @@ namespace Object_Oiented_Design
             return duration;
         }
 
-        public void Update()
+        public void Update(Player player)
         {
-            duration -= 1;
+            duration--;
             if (duration <= 0)
             {
                 RemoveEffect(player);
                 player.Delete(this);
-
             }
         }
     }
@@ -214,10 +214,8 @@ namespace Object_Oiented_Design
     public class StrengthEffect : IPotionEffect
     {
         public int duration = 5;
-        public Player player;
 
-
-        public StrengthEffect(Player player) { this.player = player; }
+        public StrengthEffect() { }
         public void ApplyEffect(Player player)
         {
             player.Strength += 5;
@@ -234,40 +232,37 @@ namespace Object_Oiented_Design
         {
             return duration;
         }
-        public void Update()
+        public void Update(Player player)
         {
-            duration -= 1;
-           
+            duration--;
             if (duration <= 0)
             {
                 RemoveEffect(player);
                 player.Delete(this);
-
             }
         }
     }
-
     public class LuckyEffect : IPotionEffect
     {
         private int duration = 5;
-        private Player player;
-
-        private int original_luck;
-
-        public LuckyEffect(Player player)
-        {
-            this.player = player;
-            original_luck = player.Luck;
-        }
+        private int? originalLuck = null;
 
         public void ApplyEffect(Player player)
         {
+            if (originalLuck == null)
+            {
+                originalLuck = player.Luck;
+            }
+
             player.Luck += 1;
         }
 
         public void RemoveEffect(Player player)
         {
-            player.Luck = original_luck;
+            if (originalLuck.HasValue)
+            {
+                player.Luck = originalLuck.Value;
+            }
         }
 
         public string NewName(string name)
@@ -280,21 +275,69 @@ namespace Object_Oiented_Design
             return duration;
         }
 
-        public void Update()
+        public void Update(Player player)
         {
             duration--;
+
             if (duration > 0)
             {
-                player.Luck += 1;
+                player.Luck += 1; 
             }
             else
             {
                 RemoveEffect(player);
                 player.Delete(this);
-
             }
         }
     }
+
+    //public class LuckyEffect : IPotionEffect
+    //{
+    //    private int duration = 5;
+
+    //    private int original_luck;
+
+    //    public LuckyEffect()
+    //    {
+    //        this.player = player;
+    //        original_luck = player.Luck;
+    //    }
+
+    //    public void ApplyEffect(Player player)
+    //    {
+    //        player.Luck += 1;
+    //    }
+
+    //    public void RemoveEffect(Player player)
+    //    {
+    //        player.Luck = original_luck;
+    //    }
+
+    //    public string NewName(string name)
+    //    {
+    //        return "Lucky " + name;
+    //    }
+
+    //    public int Get_duration()
+    //    {
+    //        return duration;
+    //    }
+
+    //    public void Update()
+    //    {
+    //        duration--;
+    //        if (duration > 0)
+    //        {
+    //            player.Luck += 1;
+    //        }
+    //        else
+    //        {
+    //            RemoveEffect(player);
+    //            player.Delete(this);
+
+    //        }
+    //    }
+    //}
 
 
 }
