@@ -336,7 +336,7 @@ namespace Object_Oiented_Design
 
                 if (game.players[key_message.ClientId].Health <= 0)
                 {
-                    Environment.Exit(0);
+                    game.players[key_message.ClientId].Die();
                 }
                 return true;
             }

@@ -346,7 +346,10 @@ namespace Object_Oiented_Design
 
         public DungeonBuilder AddEnemies()
         {
-            dungeon.enemies.Add(new Enemy(central_room.x, central_room.y, "Orc", '@', 10, 3, 20));
+            dungeon.enemies.Add(new Enemy(central_room.x, central_room.y, "Orc", '@', 10, 3, 15, new AggressiveBehavior()));
+            dungeon.enemies.Add(new Enemy(central_room.x + 2, central_room.y, "Goblin", 'g', 6, 1, 10, new SkittishBehavior()));
+            dungeon.enemies.Add(new Enemy(central_room.x - 2, central_room.y, "Troll", 'T', 15, 5, 25, new CalmBehavior()));
+
             return this;
         }
 

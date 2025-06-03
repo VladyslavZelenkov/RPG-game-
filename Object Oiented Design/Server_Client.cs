@@ -68,6 +68,7 @@ namespace Object_Oiented_Design
                 if (input != null)
                 {
                     ProcessInput(input);
+                    game.UpdateEnemies();
                     await Broadcast();
                 }
                     

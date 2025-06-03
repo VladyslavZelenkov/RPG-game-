@@ -72,7 +72,14 @@ namespace Object_Oiented_Design
 
             players[key_message.ClientId].UpdateCombatStats();
         }
+        public void UpdateEnemies()
+        {
+            foreach (var enemy in enemies)
+            {
 
+                enemy.Act(players, map);
+            }
+        }
 
 
         public GameViewDTO ToDTO(int playerId)

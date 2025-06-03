@@ -38,10 +38,10 @@ namespace Object_Oiented_Design
             x = _x;
             y = _y;
             Damage = 5; 
-            Defence = 0;
+            Defence = 10;
             Strength = 10;
             Dexterity = 8;
-            Health = 20;
+            Health = 30;
             Luck = 5;
             Aggression = 7;
             Wisdom = 6;
@@ -393,6 +393,11 @@ namespace Object_Oiented_Design
             }
         }
 
+        public void Die()
+        {
+            this.Inventory.Clear();
+            Environment.Exit(0);
+        }
         public void Attack(Enemy enemy)
         {
 
